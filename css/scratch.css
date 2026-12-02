@@ -1,0 +1,124 @@
+/* Stylesheet for my from-scratch road biking page */
+
+/* Whole page: canyon photo background, black serif text */
+body {
+  margin: 0;
+  background-color: #2f4a2a;
+  background-image: url("../images/canyon.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #000000;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+}
+
+/* Div 1: top banner */
+#header {
+  background-color: rgba(255, 255, 255, 0.92);
+  text-align: center;
+  padding: 30px 20px 20px;
+}
+
+#header h1 {
+  margin: 0;
+  font-size: 2.6em;
+}
+
+/* Navigation links back to my professional pages */
+.nav a {
+  color: #1d3a66;
+  font-weight: bold;
+  margin: 0 12px;
+}
+
+/* Div 2: holds the two columns side by side */
+#wrapper {
+  display: flex;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* Div 3: main column */
+#main {
+  flex: 3;
+}
+
+/* Div 4: sidebar column, sticks while scrolling */
+#sidebar {
+  flex: 1;
+  position: sticky;
+  top: 20px;
+  align-self: flex-start;
+}
+
+/* White boxes so text stays readable on the photo */
+.card {
+  background-color: rgba(255, 255, 255, 0.94);
+  border-radius: 10px;
+  padding: 20px 26px;
+  margin-bottom: 24px;
+}
+
+h2 {
+  color: #000000;
+  border-bottom: 2px solid #c0392b;
+  padding-bottom: 4px;
+}
+
+ol li {
+  margin-bottom: 6px;
+}
+
+ol ul {
+  list-style-type: circle;
+}
+
+.photo {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* Responsive YouTube video */
+.video {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+}
+
+.video iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 8px;
+}
+
+a {
+  color: #1d3a66;
+}
+
+.top-link {
+  font-size: 0.9em;
+}
+
+/* Div 5: footer */
+#footer {
+  background-color: rgba(255, 255, 255, 0.92);
+  text-align: center;
+  padding: 16px;
+}
+
+/* Stack the columns on phones */
+@media (max-width: 800px) {
+  #wrapper {
+    flex-direction: column;
+  }
+  #sidebar {
+    position: static;
+  }
+}

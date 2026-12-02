@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Road Biking | Andrew Bevan</title>
+  <link rel="stylesheet" href="css/scratch.css">
+</head>
+<body>
+
+  <!-- Div 1: header and navigation -->
+  <div id="header">
+    <h1 id="top">Road Biking</h1>
+    <p class="nav">
+      <a href="index.html">Home</a>
+      <a href="resume.html">Résumé</a>
+    </p>
+    <!-- On-page anchors: these jump to sections lower on this page -->
+    <p class="nav">
+      <a href="#prep">Ride Prep</a>
+      <a href="#favorite">Favorite Ride</a>
+      <a href="#safety">Road Safety Data</a>
+    </p>
+  </div>
+
+  <!-- Div 2: wraps the main column and sidebar -->
+  <div id="wrapper">
+
+    <!-- Div 3: main content -->
+    <div id="main">
+
+      <div class="card" id="prep">
+        <h2>How I Prep for a Bike Ride</h2>
+        <ol>
+          <li>Eat carbs (80 grams)</li>
+          <li>Wait 2.5 hours</li>
+          <li>Fill up bike tires</li>
+          <li>Put on kit &amp; HR monitor
+            <ul>
+              <li>Jersey and bib shorts</li>
+              <li>Helmet</li>
+              <li>Heart rate monitor strap</li>
+            </ul>
+          </li>
+          <li>Unplug bike shifter batteries from charger</li>
+          <li>Stick gummy carb bites on top tube</li>
+          <li>Start the ride</li>
+        </ol>
+        <p class="top-link"><a href="#top">Back to top</a></p>
+      </div>
+
+      <div class="card" id="favorite">
+        <h2>My Favorite Ride: The Alpine Loop</h2>
+        <p>The Alpine Loop climbs through the canyons around Mt. Timpanogos, right by Provo.</p>
+        <div class="video">
+          <iframe src="https://www.youtube.com/embed/uCNl-PJXAlI" title="Cycling the Alpine Loop" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p class="top-link"><a href="#top">Back to top</a></p>
+      </div>
+
+      <div class="card" id="safety">
+        <h2>Road Safety Data</h2>
+        <div class="tableauPlaceholder" id="viz1796236514956" style="position: relative">
+          <noscript><a href="#"><img alt="Road Safety dashboard" src="https://public.tableau.com/static/images/Ro/RoadSafety_17551357404110/Dashboard/1_rss.png" style="border: none"></a></noscript>
+          <object class="tableauViz" style="display:none;">
+            <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+            <param name="embed_code_version" value="3">
+            <param name="site_root" value="">
+            <param name="name" value="RoadSafety_17551357404110&#47;Dashboard">
+            <param name="tabs" value="yes">
+            <param name="toolbar" value="yes">
+            <param name="static_image" value="https://public.tableau.com/static/images/Ro/RoadSafety_17551357404110/Dashboard/1.png">
+            <param name="animate_transition" value="yes">
+            <param name="display_static_image" value="yes">
+            <param name="display_spinner" value="yes">
+            <param name="display_overlay" value="yes">
+            <param name="display_count" value="yes">
+            <param name="language" value="en-US">
+          </object>
+        </div>
+        <script>
+          // Size the Tableau viz to fit inside this box instead of Tableau's default 1500px width
+          var divElement = document.getElementById('viz1796236514956');
+          var vizElement = divElement.getElementsByTagName('object')[0];
+          vizElement.style.width = '100%';
+          vizElement.style.height = '900px';
+          var scriptElement = document.createElement('script');
+          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+          vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        </script>
+        <p class="top-link"><a href="#top">Back to top</a></p>
+      </div>
+
+    </div>
+
+    <!-- Div 4: sidebar -->
+    <div id="sidebar">
+      <div class="card">
+        <img class="photo" src="images/climb.jpg" alt="Cyclist climbing a canyon road">
+        <p>Climbing up the canyon on a spring ride.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Div 5: footer -->
+  <div id="footer">
+    <a href="index.html">Back to my homepage</a>
+  </div>
+
+</body>
+</html>
