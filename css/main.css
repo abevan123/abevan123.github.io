@@ -1,10 +1,10 @@
 :root {
-  --navy: #13294b;
-  --navy-2: #1d3a66;
-  --gold: #c8a24a;
+  --navy: #1f3a32;
+  --navy-2: #2c5246;
+  --gold: #d08a4e;
   --ink: #1f2933;
   --muted: #5b6776;
-  --paper: #f7f6f2;
+  --paper: #f5f1e8;
 }
 
 body {
@@ -28,7 +28,7 @@ h1, h2, h3, .serif {
   color: #fff;
   padding: 5rem 0 4.5rem;
 }
-.hero .lead { color: #d6deea; max-width: 34rem; }
+.hero .lead { color: #dde8e2; max-width: 34rem; }
 .hero .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -52,7 +52,7 @@ h1, h2, h3, .serif {
   font-weight: 600;
   border: none;
 }
-.btn-gold:hover { background: #d9b45c; color: var(--navy); }
+.btn-gold:hover { background: #dd9c63; color: var(--navy); }
 
 .section { padding: 4.5rem 0; }
 .section-alt { background: var(--paper); }
@@ -86,7 +86,7 @@ h1, h2, h3, .serif {
 
 /* Résumé page */
 .resume-header { background: var(--navy); color: #fff; padding: 3.5rem 0 3rem; }
-.resume-header p { color: #d6deea; }
+.resume-header p { color: #dde8e2; }
 .resume-section h2 {
   font-size: 1.5rem;
   color: var(--navy);
@@ -104,7 +104,7 @@ h1, h2, h3, .serif {
 
 .skill-pill {
   display: inline-block;
-  background: #eef1f6;
+  background: #e8efe9;
   color: var(--navy);
   border-radius: 999px;
   padding: 0.35rem 0.85rem;
@@ -113,7 +113,7 @@ h1, h2, h3, .serif {
   font-weight: 500;
 }
 
-footer { background: var(--navy); color: #c9d3e2; padding: 2rem 0; }
+footer { background: var(--navy); color: #cfdcd5; padding: 2rem 0; }
 footer a { color: #fff; }
 
 @media print {
