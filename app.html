@@ -371,28 +371,35 @@
       var rows = [];
       var slots = Math.floor(minutes / interval);
       var perSlotSolid = slots > 0 ? solidCarbs / slots : 0;
-      var chewsLeft = chews, gelsLeft = gels, owed = 0;
-      for (var t = interval; t <= minutes; t += interval) {
-        var eat = "";
-        if (solidCarbs > 0) {
-          owed += perSlotSolid;
-          // Alternate gels and chews so the plan feels natural
-          if (gelsLeft > 0 && owed >= gelC * 0.8 && (chewsLeft === 0 || (t / interval) % 2 === 0)) {
-            eat = "1 gel"; gelsLeft--; owed -= gelC;
-          } else if (chewsLeft > 0) {
-            var n = Math.max(1, Math.min(chewsLeft, Math.round(owed / chewC)));
-            if (owed >= chewC * 0.5) { eat = n + (n === 1 ? " chew" : " chews"); chewsLeft -= n; owed -= n * chewC; }
-          }
-        }
-        var sips = Math.round(fluidPerHr * 1000 * interval / 60);
-        rows.push("<tr><td>" + fmtTime(t) + "</td><td>" + (eat || "—") + "</td><td>~" + sips + " ml</td></tr>");
+
+      // Break solid fuel into servings: each gel is one serving,
+      // chews are grouped into servings roughly the size of one interval's carbs
+      var chewServing = Math.max(1, Math.round(Math.min(perSlotSolid, gelC) / chewC));
+      var chewServings = [];
+      for (var c = chews; c > 0; c -= chewServing) chewServings.push(Math.min(chewServing, c));
+      // Spread the gels evenly between the chew servings
+      var servings = [];
+      var total = chewServings.length + gels, gelsPlaced = 0;
+      for (var i = 0; i < total; i++) {
+        var gelDue = gels > 0 && Math.floor((i + 1) * gels / total) > gelsPlaced;
+        if ((gelDue || chewServings.length === 0) && gelsPlaced < gels) { servings.push("1 gel"); gelsPlaced++; }
+        else { var k = chewServings.shift(); servings.push(k + (k === 1 ? " chew" : " chews")); }
       }
-      // Anything left over goes in the last slot
-      if (rows.length && (chewsLeft > 0 || gelsLeft > 0)) {
-        var extra = [];
-        if (gelsLeft > 0) extra.push(gelsLeft + (gelsLeft === 1 ? " gel" : " gels"));
-        if (chewsLeft > 0) extra.push(chewsLeft + (chewsLeft === 1 ? " chew" : " chews"));
-        rows.push('<tr><td colspan="3"><em>Spare: ' + extra.join(" + ") + " for the final push or a bonk emergency</em></td></tr>");
+      // Assign servings to time slots as evenly as possible
+      var slotFood = [];
+      for (var s = 0; s < slots; s++) slotFood.push([]);
+      servings.forEach(function (item, idx) {
+        var slot = Math.min(slots - 1, Math.floor(idx * slots / servings.length));
+        if (slots > 0) slotFood[slot].push(item);
+      });
+
+      var sips = Math.round(fluidPerHr * 1000 * interval / 60);
+      for (var j = 0; j < slots; j++) {
+        // Combine repeated gels in one slot ("1 gel + 1 gel" -> "2 gels")
+        var g = slotFood[j].filter(function (x) { return x === "1 gel"; }).length;
+        var food = slotFood[j].filter(function (x) { return x !== "1 gel"; });
+        if (g) food.unshift(g + (g === 1 ? " gel" : " gels"));
+        rows.push("<tr><td>" + fmtTime((j + 1) * interval) + "</td><td>" + (food.join(" + ") || "—") + "</td><td>~" + sips + " ml</td></tr>");
       }
       document.getElementById("sched").innerHTML = rows.join("") ||
         '<tr><td colspan="3">Ride is shorter than one eating interval — just sip water.</td></tr>';
