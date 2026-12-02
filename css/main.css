@@ -1,10 +1,12 @@
+/* Light & airy palette */
 :root {
-  --navy: #1f3a32;
-  --navy-2: #2c5246;
-  --gold: #d08a4e;
-  --ink: #1f2933;
-  --muted: #5b6776;
-  --paper: #f5f1e8;
+  --navy: #1c2430;       /* headings / ink */
+  --navy-2: #2b3645;
+  --gold: #4a6fa5;       /* slate-blue accent */
+  --ink: #2a313b;
+  --muted: #667180;
+  --paper: #f5f7fa;
+  --line: #e4e8ee;
 }
 
 body {
@@ -16,19 +18,25 @@ body {
 h1, h2, h3, .serif {
   font-family: "Fraunces", Georgia, serif;
   letter-spacing: -0.01em;
+  color: var(--navy);
 }
 
-.navbar { background: var(--navy); }
-.navbar-brand { font-family: "Fraunces", Georgia, serif; font-weight: 600; }
-.nav-link { font-weight: 500; }
+.navbar {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+.navbar-brand { font-family: "Fraunces", Georgia, serif; font-weight: 600; color: var(--navy) !important; }
+.nav-link { font-weight: 500; color: var(--muted) !important; }
+.nav-link:hover { color: var(--navy) !important; }
 .navbar .nav-link.active { color: var(--gold) !important; }
 
 .hero {
-  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
-  color: #fff;
+  background: linear-gradient(180deg, #f3f6fa 0%, #ffffff 100%);
+  color: var(--ink);
   padding: 5rem 0 4.5rem;
 }
-.hero .lead { color: #dde8e2; max-width: 34rem; }
+.hero .lead { color: var(--muted); max-width: 34rem; }
 .hero .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -41,18 +49,25 @@ h1, h2, h3, .serif {
   max-width: 340px;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: 1rem;
-  border: 4px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
+  border-radius: 1.25rem;
+  border: 6px solid #fff;
+  box-shadow: 0 1.25rem 2.5rem rgba(28, 36, 48, 0.12);
 }
 
 .btn-gold {
   background: var(--gold);
-  color: var(--navy);
+  color: #fff;
   font-weight: 600;
   border: none;
 }
-.btn-gold:hover { background: #dd9c63; color: var(--navy); }
+.btn-gold:hover { background: #3d5d8c; color: #fff; }
+.btn-ghost {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid #cfd6df;
+  font-weight: 500;
+}
+.btn-ghost:hover { background: var(--paper); color: var(--navy); border-color: #b9c2ce; }
 
 .section { padding: 4.5rem 0; }
 .section-alt { background: var(--paper); }
@@ -63,18 +78,18 @@ h1, h2, h3, .serif {
   border-radius: 0.9rem;
   padding: 1.5rem;
   height: 100%;
-  border: 1px solid #e6e3da;
+  border: 1px solid var(--line);
 }
 .stat .num {
   font-family: "Fraunces", Georgia, serif;
   font-size: 2.2rem;
-  color: var(--navy);
+  color: var(--gold);
   line-height: 1;
 }
 .stat .label { color: var(--muted); font-size: 0.95rem; margin-top: 0.5rem; }
 
 .card-tile {
-  border: 1px solid #e6e3da;
+  border: 1px solid var(--line);
   border-radius: 0.9rem;
   padding: 1.6rem;
   height: 100%;
@@ -85,8 +100,10 @@ h1, h2, h3, .serif {
 .card-tile p { color: var(--muted); margin-bottom: 0; }
 
 /* Résumé page */
-.resume-header { background: var(--navy); color: #fff; padding: 3.5rem 0 3rem; }
-.resume-header p { color: #dde8e2; }
+.resume-header { background: var(--paper); color: var(--ink); padding: 3.5rem 0 3rem; border-bottom: 1px solid var(--line); }
+.jump-link { color: var(--gold); text-decoration: none; font-weight: 500; }
+.jump-link:hover { text-decoration: underline; }
+.resume-header p { color: var(--muted); }
 .resume-section h2 {
   font-size: 1.5rem;
   color: var(--navy);
@@ -104,7 +121,7 @@ h1, h2, h3, .serif {
 
 .skill-pill {
   display: inline-block;
-  background: #e8efe9;
+  background: #edf2f8;
   color: var(--navy);
   border-radius: 999px;
   padding: 0.35rem 0.85rem;
@@ -113,8 +130,8 @@ h1, h2, h3, .serif {
   font-weight: 500;
 }
 
-footer { background: var(--navy); color: #cfdcd5; padding: 2rem 0; }
-footer a { color: #fff; }
+footer { background: var(--paper); color: var(--muted); padding: 2rem 0; border-top: 1px solid var(--line); }
+footer a { color: var(--gold); }
 
 @media print {
   .navbar, footer, .no-print { display: none !important; }
